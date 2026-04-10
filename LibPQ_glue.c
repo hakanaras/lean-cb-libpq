@@ -633,41 +633,6 @@ lean_obj_res lean_ffi_PQexec(b_lean_obj_arg lean_0_conn, b_lean_obj_arg lean_1_q
     return lean_io_result_mk_ok(lean_box_usize((size_t)(c_result)));
 }
 
-lean_obj_res lean_ffi_PQexecParams(b_lean_obj_arg lean_0_conn, b_lean_obj_arg lean_1_command, b_lean_obj_arg lean_3_paramTypes, b_lean_obj_arg lean_4_paramValues, lean_obj_arg world) {
-    (void)world;
-    size_t ffi_string_bytes_0 = 0;
-    char * ffi_string_cstr_1 = lean_ffi_copy_lean_string(lean_1_command, &ffi_string_bytes_0);
-    size_t ffi_array_len_2 = 0;
-    unsigned int * ffi_array_data_3 = NULL;
-    if (lean_ffi_option_is_some(lean_3_paramTypes)) {
-        lean_object * ffi_array_value_5 = lean_ffi_option_get(lean_3_paramTypes);
-        ffi_array_len_2 = lean_array_size(ffi_array_value_5);
-        ffi_array_data_3 = LEAN_FFI_MALLOC_ARRAY_OR_NULL(unsigned int, ffi_array_len_2);
-        for (size_t ffi_i_4 = 0; ffi_i_4 < ffi_array_len_2; ++ffi_i_4) {
-        lean_object * ffi_elem = lean_array_get_core(ffi_array_value_5, ffi_i_4);
-        ffi_array_data_3[ffi_i_4] = (unsigned int)lean_uint64_of_nat(ffi_elem);
-    }
-    }
-    size_t ffi_array_len_6 = 0;
-    const char* * ffi_array_data_7 = NULL;
-    ffi_array_len_6 = lean_array_size(lean_4_paramValues);
-    ffi_array_data_7 = LEAN_FFI_MALLOC_ARRAY(const char*, ffi_array_len_6 + 1);
-    for (size_t ffi_i_8 = 0; ffi_i_8 < ffi_array_len_6; ++ffi_i_8) {
-        lean_object * ffi_elem = lean_array_get_core(lean_4_paramValues, ffi_i_8);
-        char * ffi_elem_cstr_9 = lean_ffi_copy_lean_string(ffi_elem, NULL);
-        ffi_array_data_7[ffi_i_8] = ffi_elem_cstr_9;
-    }
-    ffi_array_data_7[ffi_array_len_6] = NULL;
-    PGresult* c_result = PQexecParams((PGconn*)lean_unbox_usize(lean_0_conn), ffi_string_cstr_1, ffi_array_len_6, ffi_array_data_3, ffi_array_data_7, NULL, NULL, 0);
-    for (size_t ffi_i_8 = 0; ffi_i_8 < ffi_array_len_6; ++ffi_i_8) {
-        free(ffi_array_data_7[ffi_i_8]);
-    }
-    free(ffi_array_data_7);
-    free(ffi_array_data_3);
-    free(ffi_string_cstr_1);
-    return lean_io_result_mk_ok(lean_box_usize((size_t)(c_result)));
-}
-
 lean_obj_res lean_ffi_PQprepare(b_lean_obj_arg lean_0_conn, b_lean_obj_arg lean_1_stmtName, b_lean_obj_arg lean_2_query, b_lean_obj_arg lean_4_paramTypes, lean_obj_arg world) {
     (void)world;
     size_t ffi_string_bytes_0 = 0;
@@ -689,69 +654,11 @@ lean_obj_res lean_ffi_PQprepare(b_lean_obj_arg lean_0_conn, b_lean_obj_arg lean_
     return lean_io_result_mk_ok(lean_box_usize((size_t)(c_result)));
 }
 
-lean_obj_res lean_ffi_PQexecPrepared(b_lean_obj_arg lean_0_conn, b_lean_obj_arg lean_1_stmtName, b_lean_obj_arg lean_3_paramValues, lean_obj_arg world) {
-    (void)world;
-    size_t ffi_string_bytes_0 = 0;
-    char * ffi_string_cstr_1 = lean_ffi_copy_lean_string(lean_1_stmtName, &ffi_string_bytes_0);
-    size_t ffi_array_len_2 = 0;
-    const char* * ffi_array_data_3 = NULL;
-    ffi_array_len_2 = lean_array_size(lean_3_paramValues);
-    ffi_array_data_3 = LEAN_FFI_MALLOC_ARRAY(const char*, ffi_array_len_2 + 1);
-    for (size_t ffi_i_4 = 0; ffi_i_4 < ffi_array_len_2; ++ffi_i_4) {
-        lean_object * ffi_elem = lean_array_get_core(lean_3_paramValues, ffi_i_4);
-        char * ffi_elem_cstr_5 = lean_ffi_copy_lean_string(ffi_elem, NULL);
-        ffi_array_data_3[ffi_i_4] = ffi_elem_cstr_5;
-    }
-    ffi_array_data_3[ffi_array_len_2] = NULL;
-    PGresult* c_result = PQexecPrepared((PGconn*)lean_unbox_usize(lean_0_conn), ffi_string_cstr_1, ffi_array_len_2, ffi_array_data_3, NULL, NULL, 0);
-    for (size_t ffi_i_4 = 0; ffi_i_4 < ffi_array_len_2; ++ffi_i_4) {
-        free(ffi_array_data_3[ffi_i_4]);
-    }
-    free(ffi_array_data_3);
-    free(ffi_string_cstr_1);
-    return lean_io_result_mk_ok(lean_box_usize((size_t)(c_result)));
-}
-
 lean_obj_res lean_ffi_PQsendQuery(b_lean_obj_arg lean_0_conn, b_lean_obj_arg lean_1_query, lean_obj_arg world) {
     (void)world;
     size_t ffi_string_bytes_0 = 0;
     char * ffi_string_cstr_1 = lean_ffi_copy_lean_string(lean_1_query, &ffi_string_bytes_0);
     int c_result = PQsendQuery((PGconn*)lean_unbox_usize(lean_0_conn), ffi_string_cstr_1);
-    free(ffi_string_cstr_1);
-    return lean_io_result_mk_ok(lean_int64_to_int((int64_t)(c_result)));
-}
-
-lean_obj_res lean_ffi_PQsendQueryParams(b_lean_obj_arg lean_0_conn, b_lean_obj_arg lean_1_command, b_lean_obj_arg lean_3_paramTypes, b_lean_obj_arg lean_4_paramValues, lean_obj_arg world) {
-    (void)world;
-    size_t ffi_string_bytes_0 = 0;
-    char * ffi_string_cstr_1 = lean_ffi_copy_lean_string(lean_1_command, &ffi_string_bytes_0);
-    size_t ffi_array_len_2 = 0;
-    unsigned int * ffi_array_data_3 = NULL;
-    if (lean_ffi_option_is_some(lean_3_paramTypes)) {
-        lean_object * ffi_array_value_5 = lean_ffi_option_get(lean_3_paramTypes);
-        ffi_array_len_2 = lean_array_size(ffi_array_value_5);
-        ffi_array_data_3 = LEAN_FFI_MALLOC_ARRAY_OR_NULL(unsigned int, ffi_array_len_2);
-        for (size_t ffi_i_4 = 0; ffi_i_4 < ffi_array_len_2; ++ffi_i_4) {
-        lean_object * ffi_elem = lean_array_get_core(ffi_array_value_5, ffi_i_4);
-        ffi_array_data_3[ffi_i_4] = (unsigned int)lean_uint64_of_nat(ffi_elem);
-    }
-    }
-    size_t ffi_array_len_6 = 0;
-    const char* * ffi_array_data_7 = NULL;
-    ffi_array_len_6 = lean_array_size(lean_4_paramValues);
-    ffi_array_data_7 = LEAN_FFI_MALLOC_ARRAY(const char*, ffi_array_len_6 + 1);
-    for (size_t ffi_i_8 = 0; ffi_i_8 < ffi_array_len_6; ++ffi_i_8) {
-        lean_object * ffi_elem = lean_array_get_core(lean_4_paramValues, ffi_i_8);
-        char * ffi_elem_cstr_9 = lean_ffi_copy_lean_string(ffi_elem, NULL);
-        ffi_array_data_7[ffi_i_8] = ffi_elem_cstr_9;
-    }
-    ffi_array_data_7[ffi_array_len_6] = NULL;
-    int c_result = PQsendQueryParams((PGconn*)lean_unbox_usize(lean_0_conn), ffi_string_cstr_1, ffi_array_len_6, ffi_array_data_3, ffi_array_data_7, NULL, NULL, 0);
-    for (size_t ffi_i_8 = 0; ffi_i_8 < ffi_array_len_6; ++ffi_i_8) {
-        free(ffi_array_data_7[ffi_i_8]);
-    }
-    free(ffi_array_data_7);
-    free(ffi_array_data_3);
     free(ffi_string_cstr_1);
     return lean_io_result_mk_ok(lean_int64_to_int((int64_t)(c_result)));
 }
@@ -773,29 +680,6 @@ lean_obj_res lean_ffi_PQsendPrepare(b_lean_obj_arg lean_0_conn, b_lean_obj_arg l
     int c_result = PQsendPrepare((PGconn*)lean_unbox_usize(lean_0_conn), ffi_string_cstr_1, ffi_string_cstr_3, ffi_array_len_4, ffi_array_data_5);
     free(ffi_array_data_5);
     free(ffi_string_cstr_3);
-    free(ffi_string_cstr_1);
-    return lean_io_result_mk_ok(lean_int64_to_int((int64_t)(c_result)));
-}
-
-lean_obj_res lean_ffi_PQsendQueryPrepared(b_lean_obj_arg lean_0_conn, b_lean_obj_arg lean_1_stmtName, b_lean_obj_arg lean_3_paramValues, lean_obj_arg world) {
-    (void)world;
-    size_t ffi_string_bytes_0 = 0;
-    char * ffi_string_cstr_1 = lean_ffi_copy_lean_string(lean_1_stmtName, &ffi_string_bytes_0);
-    size_t ffi_array_len_2 = 0;
-    const char* * ffi_array_data_3 = NULL;
-    ffi_array_len_2 = lean_array_size(lean_3_paramValues);
-    ffi_array_data_3 = LEAN_FFI_MALLOC_ARRAY(const char*, ffi_array_len_2 + 1);
-    for (size_t ffi_i_4 = 0; ffi_i_4 < ffi_array_len_2; ++ffi_i_4) {
-        lean_object * ffi_elem = lean_array_get_core(lean_3_paramValues, ffi_i_4);
-        char * ffi_elem_cstr_5 = lean_ffi_copy_lean_string(ffi_elem, NULL);
-        ffi_array_data_3[ffi_i_4] = ffi_elem_cstr_5;
-    }
-    ffi_array_data_3[ffi_array_len_2] = NULL;
-    int c_result = PQsendQueryPrepared((PGconn*)lean_unbox_usize(lean_0_conn), ffi_string_cstr_1, ffi_array_len_2, ffi_array_data_3, NULL, NULL, 0);
-    for (size_t ffi_i_4 = 0; ffi_i_4 < ffi_array_len_2; ++ffi_i_4) {
-        free(ffi_array_data_3[ffi_i_4]);
-    }
-    free(ffi_array_data_3);
     free(ffi_string_cstr_1);
     return lean_io_result_mk_ok(lean_int64_to_int((int64_t)(c_result)));
 }

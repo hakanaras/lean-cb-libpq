@@ -4,6 +4,11 @@
 #include <stdio.h>
 #include <libpq-fe.h>
 
+/// Necessary to decode the `char*` fields of `PQconninfoOption`.
+static inline const char *lean_ffi_char_ptr_to_string(const char *ptr) {
+    return ptr;
+}
+
 #define WRITE_PQ_CONNINFO_OPTIONS_LENGTH_OUT_PARAM() \
     if (length_out != NULL) {                        \
         size_t length = 0;                           \
@@ -12,16 +17,6 @@
         }                                            \
         *length_out = length;                        \
     }
-
-/// Necessary to decode the `char*` fields of `PQconninfoOption`.
-static inline const char *lean_ffi_char_ptr_to_string(const char *ptr) {
-    return ptr;
-}
-
-// The original functions PQconndefaults, PQconninfo and PQconninfoParse return an array
-// that is terminated by an element with `.keyword == NULL`,
-// which cannot be handled by automatic binding generation. These replacement functions
-// return the length through an out parameter.
 
 static inline PQconninfoOption *PQconndefaults_(size_t* length_out) {
     PQconninfoOption *options = PQconndefaults();
@@ -39,4 +34,58 @@ static inline PQconninfoOption *PQconninfoParse_(const char *conninfo, char **er
     PQconninfoOption *options = PQconninfoParse(conninfo, errmsg);
     WRITE_PQ_CONNINFO_OPTIONS_LENGTH_OUT_PARAM();
     return options;
+}
+
+typedef struct {
+    Oid paramType;
+    const char *paramValue;
+    int paramLength;
+    int paramFormat;
+} PGparam;
+
+static inline PGparam PQmakeTextParam_(const Oid paramType, const char *paramValue, const int paramLength) {
+    PGparam param;
+    param.paramType = paramType;
+    param.paramValue = paramValue;
+    param.paramLength = paramLength;
+    param.paramFormat = 0;
+    return param;
+}
+
+static inline PGparam PQmakeBinaryParam_(const Oid paramType, const char *paramValue, const int paramLength) {
+    PGparam param;
+    param.paramType = paramType;
+    param.paramValue = paramValue;
+    param.paramLength = paramLength;
+    param.paramFormat = 1;
+    return param;
+}
+
+
+
+static inline PGresult *PQexecParams_(PGconn *conn, const char *command, const PGparam *params, size_t paramsLength, int resultFormat) {
+    if (paramsLength == 0 || params == NULL) {
+        return PQexecParams(conn, command, 0, NULL, NULL, NULL, NULL, resultFormat);
+    } else {
+        Oid *paramTypes = (Oid *)malloc(paramsLength * sizeof(Oid));
+        const char **paramValues = (const char **)malloc(paramsLength * sizeof(char *));
+        int *paramLengths = (int *)malloc(paramsLength * sizeof(int));
+        int *paramFormats = (int *)malloc(paramsLength * sizeof(int));
+
+        for (size_t i = 0; i < paramsLength; i++) {
+            paramTypes[i] = params[i].paramType;
+            paramValues[i] = params[i].paramValue;
+            paramLengths[i] = params[i].paramLength;
+            paramFormats[i] = params[i].paramFormat;
+        }
+
+        PGresult *result = PQexecParams(conn, command, (int)paramsLength, paramTypes, paramValues, paramLengths, paramFormats, resultFormat);
+
+        free(paramTypes);
+        free(paramValues);
+        free(paramLengths);
+        free(paramFormats);
+
+        return result;
+    }
 }

@@ -387,26 +387,14 @@ opaque PGresultPtr : Type
 @[extern "lean_ffi_PQexec"]
 opaque PQexec : @& PGconnPtr -> @& String -> IO PGresultPtr
 
-@[extern "lean_ffi_PQexecParams"]
-opaque PQexecParams : @& PGconnPtr -> @& String -> @& Option (Array Nat) -> @& Array String -> IO PGresultPtr
-
 @[extern "lean_ffi_PQprepare"]
 opaque PQprepare : @& PGconnPtr -> @& String -> @& String -> @& Array Nat -> IO PGresultPtr
-
-@[extern "lean_ffi_PQexecPrepared"]
-opaque PQexecPrepared : @& PGconnPtr -> @& String -> @& Array String -> IO PGresultPtr
 
 @[extern "lean_ffi_PQsendQuery"]
 opaque PQsendQuery : @& PGconnPtr -> @& String -> IO Int
 
-@[extern "lean_ffi_PQsendQueryParams"]
-opaque PQsendQueryParams : @& PGconnPtr -> @& String -> @& Option (Array Nat) -> @& Array String -> IO Int
-
 @[extern "lean_ffi_PQsendPrepare"]
 opaque PQsendPrepare : @& PGconnPtr -> @& String -> @& String -> @& Array Nat -> IO Int
-
-@[extern "lean_ffi_PQsendQueryPrepared"]
-opaque PQsendQueryPrepared : @& PGconnPtr -> @& String -> @& Array String -> IO Int
 
 @[extern "lean_ffi_PQsetSingleRowMode"]
 opaque PQsetSingleRowMode : @& PGconnPtr -> IO Int
