@@ -44,8 +44,7 @@ def testCaseConnectionInfo := TestCase.mk "common connection/result functions" $
   expectEq "\"select\"" (<- PQescapeIdentifier conn "select") "Unexpected escaped SQL identifier."
 
   let (parsedConnInfo, parseError, freeingHandle) <- PQconninfoParse_ "host=localhost port=5432 dbname=lean_cb_libpq_test user=app"
-  -- TODO: Struct naming is not yet working correctly from lean-c-bridge
-  -- addCleanup freeingHandle
+  addCleanup freeingHandle
   expectEq none parseError "Unexpected parse error from PQconninfoParse_."
   expectEq "localhost" (<- getConnInfoValue parsedConnInfo "host") "Unexpected host in parsed conninfo."
   expectEq "5432" (<- getConnInfoValue parsedConnInfo "port") "Unexpected port in parsed conninfo."

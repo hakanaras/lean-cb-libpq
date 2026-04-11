@@ -3,7 +3,7 @@ import LibPQ
 open LibPQ
 
 structure TestInput where
-  conn : PGconnPtr
+  conn : pg_connPtr
 
 structure TestState where
   cleanups : List (IO Unit)
@@ -15,7 +15,7 @@ structure TestCase where
   name : String
   test : Test
 
-def getConn : TestM PGconnPtr := TestInput.conn <$> read
+def getConn : TestM pg_connPtr := TestInput.conn <$> read
 
 def succeed : Test := pure ()
 
@@ -40,15 +40,15 @@ def expectSome {α : Type} (opt : Option α) (errMsg : String) : TestM α := do
 class Cleanup (α : Type) where
   cleanup : α -> IO Unit
 
-instance : Cleanup PGconnPtr := ⟨ PQfinish ⟩
-instance : Cleanup PGresultPtr := ⟨ PQclear ⟩
-instance : Cleanup PQconninfoOptionPtr := ⟨ PQconninfoFree ⟩
+instance : Cleanup pg_connPtr := ⟨ PQfinish ⟩
+instance : Cleanup pg_resultPtr := ⟨ PQclear ⟩
+instance : Cleanup _PQconninfoOptionPtr := ⟨ PQconninfoFree ⟩
 instance : Cleanup PGparam := ⟨ PQfreePGparam_ ⟩
 
 def addCleanup (subject : α) [Cleanup α] : Test := do
   modify fun s => { s with cleanups := Cleanup.cleanup subject :: s.cleanups }
 
-def runTest (tc : TestCase) (conn : PGconnPtr) : IO (Except String Unit) :=
+def runTest (tc : TestCase) (conn : pg_connPtr) : IO (Except String Unit) :=
   let inputRun := tc.test.run ⟨ conn ⟩
   let stateRun := inputRun.run ⟨ [] ⟩
   do
