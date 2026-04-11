@@ -8,5 +8,4 @@ export PGDATABASE=lean_cb_libpq_test
 export PGUSER=app
 export PGPASSWORD=a
 
-lake clean
 lake exec Test

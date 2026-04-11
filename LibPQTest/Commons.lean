@@ -21,11 +21,29 @@ def succeed : Test := pure ()
 
 def fail {α : Type} (msg : String) : TestM α := Except.error msg
 
+instance (priority := low) {α : Type} [Repr α] : ToString α where
+  toString x := ToString.toString (Repr.reprPrec x 0)
+
+def expectEq {α : Type} [BEq α] [ToString α] (expected : α) (actual : α) (errMsg : String) : Test := do
+  if actual == expected then
+    succeed
+  else
+    let expectedRepr := ToString.toString expected
+    let actualRepr := ToString.toString actual
+    fail s!"{errMsg} Expected: ({expectedRepr}) Actual: ({actualRepr})"
+
+def expectSome {α : Type} (opt : Option α) (errMsg : String) : TestM α := do
+  match opt with
+  | some value => pure value
+  | none => fail errMsg
+
 class Cleanup (α : Type) where
   cleanup : α -> IO Unit
 
 instance : Cleanup PGconnPtr := ⟨ PQfinish ⟩
 instance : Cleanup PGresultPtr := ⟨ PQclear ⟩
+instance : Cleanup PQconninfoOptionPtr := ⟨ PQconninfoFree ⟩
+instance : Cleanup PGparam := ⟨ PQfreePGparam_ ⟩
 
 def addCleanup (subject : α) [Cleanup α] : Test := do
   modify fun s => { s with cleanups := Cleanup.cleanup subject :: s.cleanups }

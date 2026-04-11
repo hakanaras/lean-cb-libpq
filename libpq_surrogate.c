@@ -11,27 +11,27 @@ static inline const char *lean_ffi_char_ptr_to_string(const char *ptr) {
 }
 
 #define LEAN_CB_PQ_CONNINFO_OPTIONS_LENGTH_OUT_PARAM() \
-    if (length_out != NULL) {                        \
-        size_t length = 0;                           \
-        while (options[length].keyword != NULL) {    \
-            length++;                                \
-        }                                            \
-        *length_out = length;                        \
+    if (length_out != NULL) {                          \
+        size_t length = 0;                             \
+        while (options[length].keyword != NULL) {      \
+            length++;                                  \
+        }                                              \
+        *length_out = length;                          \
     }
 
-static inline PQconninfoOption *PQconndefaults_(size_t* length_out) {
+static inline PQconninfoOption *PQconndefaults_(size_t* length_out, PQconninfoOption **freeingHandle) {
     PQconninfoOption *options = PQconndefaults();
     LEAN_CB_PQ_CONNINFO_OPTIONS_LENGTH_OUT_PARAM();
     return options;
 }
 
-static inline PQconninfoOption *PQconninfo_(PGconn *conn, size_t* length_out) {
+static inline PQconninfoOption *PQconninfo_(PGconn *conn, size_t* length_out, PQconninfoOption **freeingHandle) {
     PQconninfoOption *options = PQconninfo(conn);
     LEAN_CB_PQ_CONNINFO_OPTIONS_LENGTH_OUT_PARAM();
     return options;
 }
 
-static inline PQconninfoOption *PQconninfoParse_(const char *conninfo, char **errmsg, size_t* length_out) {
+static inline PQconninfoOption *PQconninfoParse_(const char *conninfo, char **errmsg, size_t* length_out, PQconninfoOption **freeingHandle) {
     PQconninfoOption *options = PQconninfoParse(conninfo, errmsg);
     LEAN_CB_PQ_CONNINFO_OPTIONS_LENGTH_OUT_PARAM();
     return options;

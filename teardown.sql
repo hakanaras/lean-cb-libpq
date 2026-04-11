@@ -1,1 +1,2 @@
+DROP TABLE IF EXISTS binaries;
 DROP TABLE IF EXISTS personnel;

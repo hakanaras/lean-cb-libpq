@@ -825,6 +825,8 @@ opaque PQdefaultSSLKeyPassHook_OpenSSL : @& CharPtr -> @& Int -> @& PGconnPtr ->
 @[extern "lean_ffi_lean_ffi_char_ptr_to_string"]
 opaque lean_ffi_char_ptr_to_string : @& CharPtr -> IO (Option String)
 
+opaque _PQconninfoOptionPtr : Type
+
 structure _PQconninfoOption where
   keyword : CharPtr
   envvar : CharPtr
@@ -867,13 +869,13 @@ def ffi_get_dispsize__PQconninfoOption (value : _PQconninfoOption) : Int :=
   value.dispsize
 
 @[extern "lean_ffi_PQconndefaults_"]
-opaque PQconndefaults_ : IO (Array _PQconninfoOption)
+opaque PQconndefaults_ : IO (Array _PQconninfoOption × _PQconninfoOptionPtr)
 
 @[extern "lean_ffi_PQconninfo_"]
-opaque PQconninfo_ : @& PGconnPtr -> IO (Array _PQconninfoOption)
+opaque PQconninfo_ : @& PGconnPtr -> IO (Array _PQconninfoOption × _PQconninfoOptionPtr)
 
 @[extern "lean_ffi_PQconninfoParse_"]
-opaque PQconninfoParse_ : @& String -> IO (Array _PQconninfoOption × Option String)
+opaque PQconninfoParse_ : @& String -> IO (Array _PQconninfoOption × Option String × _PQconninfoOptionPtr)
 
 structure PGparam where
   paramType : Nat

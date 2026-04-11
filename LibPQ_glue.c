@@ -1477,32 +1477,38 @@ extern lean_obj_res ffi_get_dispsize__PQconninfoOption(lean_obj_arg value);
 
 lean_obj_res lean_ffi_PQconndefaults_(lean_obj_arg world) {
     (void)world;
+    lean_obj_res returnValue = lean_box(0);
     size_t ffi_out_length_out_0 = {0};
-    PQconninfoOption* c_result = PQconndefaults_(&ffi_out_length_out_0);
-    size_t ffi_array_len_2 = c_result == NULL ? 0 : (size_t)(ffi_out_length_out_0);
-    lean_obj_res ffi_lean_array_1 = lean_ffi_mk_array_with_capacity(ffi_array_len_2);
-    for (size_t ffi_i_3 = 0; ffi_i_3 < ffi_array_len_2; ++ffi_i_3) {
-        struct _PQconninfoOption ffi_array_elem_4 = c_result[ffi_i_3];
-        lean_obj_res ffi_lean_struct_5 = ffi_to__PQconninfoOption(lean_box_usize((size_t)((ffi_array_elem_4).keyword)), lean_box_usize((size_t)((ffi_array_elem_4).envvar)), lean_box_usize((size_t)((ffi_array_elem_4).compiled)), lean_box_usize((size_t)((ffi_array_elem_4).val)), lean_box_usize((size_t)((ffi_array_elem_4).label)), lean_box_usize((size_t)((ffi_array_elem_4).dispchar)), lean_int64_to_int((int64_t)((ffi_array_elem_4).dispsize)));
-        ffi_lean_array_1 = lean_array_push(ffi_lean_array_1, ffi_lean_struct_5);
+    struct _PQconninfoOption* ffi_out_freeingHandle_1 = {0};
+    PQconninfoOption* c_result = PQconndefaults_(&ffi_out_length_out_0, &ffi_out_freeingHandle_1);
+    returnValue = lean_ffi_tuple_prepend(returnValue, lean_box_usize((size_t)(ffi_out_freeingHandle_1)));
+    size_t ffi_array_len_3 = c_result == NULL ? 0 : (size_t)(ffi_out_length_out_0);
+    lean_obj_res ffi_lean_array_2 = lean_ffi_mk_array_with_capacity(ffi_array_len_3);
+    for (size_t ffi_i_4 = 0; ffi_i_4 < ffi_array_len_3; ++ffi_i_4) {
+        struct _PQconninfoOption ffi_array_elem_5 = c_result[ffi_i_4];
+        lean_obj_res ffi_lean_struct_6 = ffi_to__PQconninfoOption(lean_box_usize((size_t)((ffi_array_elem_5).keyword)), lean_box_usize((size_t)((ffi_array_elem_5).envvar)), lean_box_usize((size_t)((ffi_array_elem_5).compiled)), lean_box_usize((size_t)((ffi_array_elem_5).val)), lean_box_usize((size_t)((ffi_array_elem_5).label)), lean_box_usize((size_t)((ffi_array_elem_5).dispchar)), lean_int64_to_int((int64_t)((ffi_array_elem_5).dispsize)));
+        ffi_lean_array_2 = lean_array_push(ffi_lean_array_2, ffi_lean_struct_6);
     }
-    PQconninfoFree((void *)c_result);
-    return lean_io_result_mk_ok(ffi_lean_array_1);
+    returnValue = lean_ffi_tuple_prepend(returnValue, ffi_lean_array_2);
+    return lean_io_result_mk_ok(returnValue);
 }
 
 lean_obj_res lean_ffi_PQconninfo_(b_lean_obj_arg lean_0_conn, lean_obj_arg world) {
     (void)world;
+    lean_obj_res returnValue = lean_box(0);
     size_t ffi_out_length_out_0 = {0};
-    PQconninfoOption* c_result = PQconninfo_((PGconn*)lean_unbox_usize(lean_0_conn), &ffi_out_length_out_0);
-    size_t ffi_array_len_2 = c_result == NULL ? 0 : (size_t)(ffi_out_length_out_0);
-    lean_obj_res ffi_lean_array_1 = lean_ffi_mk_array_with_capacity(ffi_array_len_2);
-    for (size_t ffi_i_3 = 0; ffi_i_3 < ffi_array_len_2; ++ffi_i_3) {
-        struct _PQconninfoOption ffi_array_elem_4 = c_result[ffi_i_3];
-        lean_obj_res ffi_lean_struct_5 = ffi_to__PQconninfoOption(lean_box_usize((size_t)((ffi_array_elem_4).keyword)), lean_box_usize((size_t)((ffi_array_elem_4).envvar)), lean_box_usize((size_t)((ffi_array_elem_4).compiled)), lean_box_usize((size_t)((ffi_array_elem_4).val)), lean_box_usize((size_t)((ffi_array_elem_4).label)), lean_box_usize((size_t)((ffi_array_elem_4).dispchar)), lean_int64_to_int((int64_t)((ffi_array_elem_4).dispsize)));
-        ffi_lean_array_1 = lean_array_push(ffi_lean_array_1, ffi_lean_struct_5);
+    struct _PQconninfoOption* ffi_out_freeingHandle_1 = {0};
+    PQconninfoOption* c_result = PQconninfo_((PGconn*)lean_unbox_usize(lean_0_conn), &ffi_out_length_out_0, &ffi_out_freeingHandle_1);
+    returnValue = lean_ffi_tuple_prepend(returnValue, lean_box_usize((size_t)(ffi_out_freeingHandle_1)));
+    size_t ffi_array_len_3 = c_result == NULL ? 0 : (size_t)(ffi_out_length_out_0);
+    lean_obj_res ffi_lean_array_2 = lean_ffi_mk_array_with_capacity(ffi_array_len_3);
+    for (size_t ffi_i_4 = 0; ffi_i_4 < ffi_array_len_3; ++ffi_i_4) {
+        struct _PQconninfoOption ffi_array_elem_5 = c_result[ffi_i_4];
+        lean_obj_res ffi_lean_struct_6 = ffi_to__PQconninfoOption(lean_box_usize((size_t)((ffi_array_elem_5).keyword)), lean_box_usize((size_t)((ffi_array_elem_5).envvar)), lean_box_usize((size_t)((ffi_array_elem_5).compiled)), lean_box_usize((size_t)((ffi_array_elem_5).val)), lean_box_usize((size_t)((ffi_array_elem_5).label)), lean_box_usize((size_t)((ffi_array_elem_5).dispchar)), lean_int64_to_int((int64_t)((ffi_array_elem_5).dispsize)));
+        ffi_lean_array_2 = lean_array_push(ffi_lean_array_2, ffi_lean_struct_6);
     }
-    PQconninfoFree((void *)c_result);
-    return lean_io_result_mk_ok(ffi_lean_array_1);
+    returnValue = lean_ffi_tuple_prepend(returnValue, ffi_lean_array_2);
+    return lean_io_result_mk_ok(returnValue);
 }
 
 lean_obj_res lean_ffi_PQconninfoParse_(b_lean_obj_arg lean_0_conninfo, lean_obj_arg world) {
@@ -1512,26 +1518,27 @@ lean_obj_res lean_ffi_PQconninfoParse_(b_lean_obj_arg lean_0_conninfo, lean_obj_
     char * ffi_string_cstr_1 = lean_ffi_copy_lean_string(lean_0_conninfo, &ffi_string_bytes_0);
     char* ffi_out_errmsg_2 = {0};
     size_t ffi_out_length_out_3 = {0};
-    PQconninfoOption* c_result = PQconninfoParse_(ffi_string_cstr_1, &ffi_out_errmsg_2, &ffi_out_length_out_3);
+    struct _PQconninfoOption* ffi_out_freeingHandle_4 = {0};
+    PQconninfoOption* c_result = PQconninfoParse_(ffi_string_cstr_1, &ffi_out_errmsg_2, &ffi_out_length_out_3, &ffi_out_freeingHandle_4);
     free((void *)ffi_string_cstr_1);
-    lean_obj_res ffi_lean_result_9;
+    returnValue = lean_ffi_tuple_prepend(returnValue, lean_box_usize((size_t)(ffi_out_freeingHandle_4)));
+    lean_obj_res ffi_lean_result_10;
     if (ffi_out_errmsg_2 != NULL) {
         lean_obj_res ffi_string = lean_mk_string(ffi_out_errmsg_2 == NULL ? "" : ffi_out_errmsg_2);
-        ffi_lean_result_9 = lean_ffi_option_some(ffi_string);
+        ffi_lean_result_10 = lean_ffi_option_some(ffi_string);
     } else {
-        ffi_lean_result_9 = lean_ffi_option_none();
+        ffi_lean_result_10 = lean_ffi_option_none();
     }
-    returnValue = lean_ffi_tuple_prepend(returnValue, ffi_lean_result_9);
-    free((void *)ffi_out_errmsg_2);
-    size_t ffi_array_len_5 = c_result == NULL ? 0 : (size_t)(ffi_out_length_out_3);
-    lean_obj_res ffi_lean_array_4 = lean_ffi_mk_array_with_capacity(ffi_array_len_5);
-    for (size_t ffi_i_6 = 0; ffi_i_6 < ffi_array_len_5; ++ffi_i_6) {
-        struct _PQconninfoOption ffi_array_elem_7 = c_result[ffi_i_6];
-        lean_obj_res ffi_lean_struct_8 = ffi_to__PQconninfoOption(lean_box_usize((size_t)((ffi_array_elem_7).keyword)), lean_box_usize((size_t)((ffi_array_elem_7).envvar)), lean_box_usize((size_t)((ffi_array_elem_7).compiled)), lean_box_usize((size_t)((ffi_array_elem_7).val)), lean_box_usize((size_t)((ffi_array_elem_7).label)), lean_box_usize((size_t)((ffi_array_elem_7).dispchar)), lean_int64_to_int((int64_t)((ffi_array_elem_7).dispsize)));
-        ffi_lean_array_4 = lean_array_push(ffi_lean_array_4, ffi_lean_struct_8);
+    returnValue = lean_ffi_tuple_prepend(returnValue, ffi_lean_result_10);
+    PQfreemem((void *)ffi_out_errmsg_2);
+    size_t ffi_array_len_6 = c_result == NULL ? 0 : (size_t)(ffi_out_length_out_3);
+    lean_obj_res ffi_lean_array_5 = lean_ffi_mk_array_with_capacity(ffi_array_len_6);
+    for (size_t ffi_i_7 = 0; ffi_i_7 < ffi_array_len_6; ++ffi_i_7) {
+        struct _PQconninfoOption ffi_array_elem_8 = c_result[ffi_i_7];
+        lean_obj_res ffi_lean_struct_9 = ffi_to__PQconninfoOption(lean_box_usize((size_t)((ffi_array_elem_8).keyword)), lean_box_usize((size_t)((ffi_array_elem_8).envvar)), lean_box_usize((size_t)((ffi_array_elem_8).compiled)), lean_box_usize((size_t)((ffi_array_elem_8).val)), lean_box_usize((size_t)((ffi_array_elem_8).label)), lean_box_usize((size_t)((ffi_array_elem_8).dispchar)), lean_int64_to_int((int64_t)((ffi_array_elem_8).dispsize)));
+        ffi_lean_array_5 = lean_array_push(ffi_lean_array_5, ffi_lean_struct_9);
     }
-    returnValue = lean_ffi_tuple_prepend(returnValue, ffi_lean_array_4);
-    PQconninfoFree((void *)c_result);
+    returnValue = lean_ffi_tuple_prepend(returnValue, ffi_lean_array_5);
     return lean_io_result_mk_ok(returnValue);
 }
 

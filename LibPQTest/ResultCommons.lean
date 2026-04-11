@@ -4,7 +4,7 @@ import LibPQTest.FromPGText
 
 open LibPQ
 
-private def checkResult (result : PGresultPtr) (p : ExecStatusType -> Bool) : Test := do
+def checkResultStatus (result : PGresultPtr) (p : ExecStatusType -> Bool) : Test := do
   let status <- PQresultStatus result
   if p status then
     succeed
@@ -14,7 +14,7 @@ private def checkResult (result : PGresultPtr) (p : ExecStatusType -> Bool) : Te
     fail s!"Unexpected result status: {repr}.\nError message: {errorMsg}"
 
 def checkUpdateResult (result : PGresultPtr) : Test := do
-  checkResult result (fun status => status == ExecStatusType.PGRES_COMMAND_OK)
+  checkResultStatus result (· == ExecStatusType.PGRES_COMMAND_OK)
 
 private def expectCount (result : PGresultPtr) (expected : Int) (getValue : PGresultPtr -> IO Int) (itemName : String) : Test := do
   let value <- getValue result
@@ -24,7 +24,7 @@ private def expectCount (result : PGresultPtr) (expected : Int) (getValue : PGre
     fail s!"Expected {expected} {itemName}, but got {value}."
 
 def checkQueryResult (result : PGresultPtr) (expectedRows : Nat) (expectedFields : Nat) : Test := do
-  checkResult result (fun status => status == ExecStatusType.PGRES_TUPLES_OK)
+  checkResultStatus result (· == ExecStatusType.PGRES_TUPLES_OK)
   expectCount result expectedRows PQntuples "rows"
   expectCount result expectedFields PQnfields "fields"
 
@@ -40,3 +40,10 @@ def getTextValue {α : Type} [FromPGText α] (result : PGresultPtr) (row : Int) 
   match (<- PQgetTextValue_ result row col) with
     | some text => FromPGText.fromPGText text
     | none => fail s!"Failed to get text value at row {row}, column {col}."
+
+def getBinaryValue (result : PGresultPtr) (row : Int) (col : Int) : TestM ByteArray := do
+  if (<- PQfformat result col) != 1 then
+    fail s!"Attempting to get binary value from a text field at column {col}."
+  match (<- PQgetBinaryValue_ result row col) with
+  | some bytes => pure bytes
+  | none => fail s!"Failed to get binary value at row {row}, column {col}."
