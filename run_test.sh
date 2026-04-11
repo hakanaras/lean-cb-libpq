@@ -1,11 +1,12 @@
 export LEAN_CB_LIBPQ_INCLUDE_DIR=/opt/homebrew/Cellar/libpq/18.3/include
 export LEAN_CB_LIBPQ_LIB_DIR=/opt/homebrew/Cellar/libpq/18.3/lib
+export PATH=/opt/homebrew/Cellar/libpq/18.3/bin:$PATH
 
-export DB_HOST=localhost
-export DB_PORT=5432
-export DB_DBNAME=tunnelbau
-export DB_USER=app
-export DB_PASSWORD=a
+export PGHOST=localhost
+export PGPORT=5432
+export PGDATABASE=lean_cb_libpq_test
+export PGUSER=app
+export PGPASSWORD=a
 
 lake clean
 lake exec Test

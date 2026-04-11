@@ -874,3 +874,56 @@ opaque PQconninfo_ : @& PGconnPtr -> IO (Array _PQconninfoOption)
 
 @[extern "lean_ffi_PQconninfoParse_"]
 opaque PQconninfoParse_ : @& String -> IO (Array _PQconninfoOption × Option String)
+
+structure PGparam where
+  paramType : Nat
+  paramValue : CharPtr
+  paramLength : Int
+  paramFormat : Int
+
+@[export ffi_to_PGparam]
+def ffi_to_PGparam (paramType : Nat) (paramValue : CharPtr) (paramLength : Int) (paramFormat : Int) : PGparam :=
+  { paramType := paramType, paramValue := paramValue, paramLength := paramLength, paramFormat := paramFormat }
+
+@[export ffi_get_paramType_PGparam]
+def ffi_get_paramType_PGparam (value : PGparam) : Nat :=
+  value.paramType
+
+@[export ffi_get_paramValue_PGparam]
+def ffi_get_paramValue_PGparam (value : PGparam) : CharPtr :=
+  value.paramValue
+
+@[export ffi_get_paramLength_PGparam]
+def ffi_get_paramLength_PGparam (value : PGparam) : Int :=
+  value.paramLength
+
+@[export ffi_get_paramFormat_PGparam]
+def ffi_get_paramFormat_PGparam (value : PGparam) : Int :=
+  value.paramFormat
+
+@[extern "lean_ffi_PQmakeTextParam_"]
+opaque PQmakeTextParam_ : @& Nat -> @& String -> IO PGparam
+
+@[extern "lean_ffi_PQmakeBinaryParam_"]
+opaque PQmakeBinaryParam_ : @& Nat -> @& ByteArray -> IO PGparam
+
+@[extern "lean_ffi_PQfreePGparam_"]
+opaque PQfreePGparam_ : @& PGparam -> IO Unit
+
+@[extern "lean_ffi_PQexecParams_"]
+opaque PQexecParams_ : @& PGconnPtr -> @& String -> @& Array PGparam -> @& Int -> IO PGresultPtr
+
+@[extern "lean_ffi_PQexecPrepared_"]
+opaque PQexecPrepared_ : @& PGconnPtr -> @& String -> @& Array PGparam -> @& Int -> IO PGresultPtr
+
+@[extern "lean_ffi_PQsendQueryParams_"]
+opaque PQsendQueryParams_ : @& PGconnPtr -> @& String -> @& Array PGparam -> @& Int -> IO Int
+
+@[extern "lean_ffi_PQsendQueryPrepared_"]
+opaque PQsendQueryPrepared_ : @& PGconnPtr -> @& String -> @& Array PGparam -> @& Int -> IO Int
+
+@[extern "lean_ffi_PQgetTextValue_"]
+opaque PQgetTextValue_ : @& PGresultPtr -> @& Int -> @& Int -> IO (Option String)
+
+@[extern "lean_ffi_PQgetBinaryValue_"]
+opaque PQgetBinaryValue_ : @& PGresultPtr -> @& Int -> @& Int -> IO (Option ByteArray)

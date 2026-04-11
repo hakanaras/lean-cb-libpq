@@ -4,14 +4,15 @@ open System Lake DSL
 package LeanCBLibPQ where
   buildType := match get_config? buildType with | some "debug" => Lake.BuildType.debug | _ => Lake.BuildType.release
 
-lean_lib LibPQ
-
 def linkArgs : Array String := run_io do
   match (← IO.getEnv "LEAN_CB_LIBPQ_LIB_DIR") with
   | some libDir => pure #["-L", libDir, "-lpq"]
   | none => do
     IO.eprintln "Warning: LEAN_CB_LIBPQ_LIB_DIR environment variable not set. Attempting to link without libpq library directory."
     pure #["-lpq"]
+
+lean_lib LibPQ
+lean_lib LibPQTest
 
 @[default_target]
 lean_exe Test where
