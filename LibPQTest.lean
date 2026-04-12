@@ -11,10 +11,10 @@ def testCases := [
   testCasePQexecParams,
   testCasePQprepareExecPrepared,
   testCasePQprepareExecPreparedNoParams,
-  -- testCasePQsendQuery,
-  -- testCasePQsendQueryParams,
-  -- testCasePQsendPrepareQueryPrepared,
-  -- testCasePQsendPrepareQueryPreparedNoParams,
+  testCasePQsendQuery,
+  testCasePQsendQueryParams,
+  testCasePQsendPrepareQueryPrepared,
+  testCasePQsendPrepareQueryPreparedNoParams,
   testCaseBinaryRoundTrip,
   testCaseConnectionInfo
 ]

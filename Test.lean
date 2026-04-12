@@ -14,8 +14,8 @@ def main : IO Unit := do
     | throw (IO.userError "Connection to database failed")
 
   for testCase in testCases do
-    runSqlScript "setup.sql"
+    runSqlScript "test/setup.sql"
     let _ <- runTest testCase conn
-    runSqlScript "teardown.sql"
+    runSqlScript "test/teardown.sql"
 
   PQfinish conn

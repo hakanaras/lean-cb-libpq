@@ -6,9 +6,9 @@ private def getConnInfoValue (options : Array _PQconninfoOption) (key : String) 
   let rec loop (index : Nat) : TestM String := do
     if h : index < options.size then
       let option := options[index]
-      let keyword <- expectSome (<- lean_ffi_char_ptr_to_string option.keyword) s!"Failed to decode conninfo keyword at index {index}."
+      let keyword <- expectSome (<- leanCBCharPtrToString option.keyword) s!"Failed to decode conninfo keyword at index {index}."
       if keyword == key then
-        expectSome (<- lean_ffi_char_ptr_to_string option.val) s!"Missing conninfo value for key '{key}'."
+        expectSome (<- leanCBCharPtrToString option.val) s!"Missing conninfo value for key '{key}'."
       else
         loop (index + 1)
     else

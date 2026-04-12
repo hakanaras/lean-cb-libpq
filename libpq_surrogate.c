@@ -5,8 +5,7 @@
 #include <stdlib.h>
 #include <libpq-fe.h>
 
-/// Necessary to decode the `char*` fields of `PQconninfoOption`.
-static inline const char *lean_ffi_char_ptr_to_string(const char *ptr) {
+static inline const char *leanCBCharPtrToString(const char *ptr) {
     return ptr;
 }
 
@@ -141,4 +140,8 @@ static inline char *PQgetBinaryValue_(const PGresult *res, int tup_num, int fiel
     }
     *length = PQgetlength(res, tup_num, field_num);
     return PQgetvalue(res, tup_num, field_num);
+}
+
+static inline int PQisResultNull(const PGresult *res) {
+    return res == NULL;
 }

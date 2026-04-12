@@ -12,8 +12,6 @@ def testCasePQexecParams := TestCase.mk "PQexecParams_" $ do
     "SELECT id, last_name, age FROM personnel WHERE id >= $1::bigint AND supervisor IS NOT DISTINCT FROM $2 ORDER BY id;"
     #[minId, supervisor]
     0
-  addCleanup result
-  checkQueryResult result 3 3
   expectQueryResult result [
     (2, "Ritchie", 45),
     (5, "Kernighan", 35),

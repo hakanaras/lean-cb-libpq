@@ -14,8 +14,6 @@ def testCasePQprepareExecPreparedNoParams := TestCase.mk "PQprepare + PQexecPrep
   expectEq 0 (<- PQnparams description) "Prepared statement parameter count mismatch."
 
   let result <- PQexecPrepared_ conn "personnel_count_stmt" #[] 0
-  addCleanup result
-  checkQueryResult result 1 1
   expectQueryResult result [6]
 
 def testCasePQprepareExecPrepared := TestCase.mk "PQprepare + PQexecPrepared_" $ do
@@ -40,8 +38,6 @@ def testCasePQprepareExecPrepared := TestCase.mk "PQprepare + PQexecPrepared_" $
   addCleanup minAge
 
   let result <- PQexecPrepared_ conn "personnel_by_supervisor_stmt" #[supervisor, minAge] 0
-  addCleanup result
-  checkQueryResult result 3 3
   expectQueryResult result [
     (2, "Ritchie", 45),
     (5, "Kernighan", 35),

@@ -436,26 +436,6 @@ structure pgNotify where
   extra : CharPtr
   next : pgNotifyPtr
 
-@[export ffi_to_pgNotify]
-def ffi_to_pgNotify (relname : CharPtr) (be_pid : Int) (extra : CharPtr) (next : pgNotifyPtr) : pgNotify :=
-  { relname := relname, be_pid := be_pid, extra := extra, next := next }
-
-@[export ffi_get_relname_pgNotify]
-def ffi_get_relname_pgNotify (value : pgNotify) : CharPtr :=
-  value.relname
-
-@[export ffi_get_be_pid_pgNotify]
-def ffi_get_be_pid_pgNotify (value : pgNotify) : Int :=
-  value.be_pid
-
-@[export ffi_get_extra_pgNotify]
-def ffi_get_extra_pgNotify (value : pgNotify) : CharPtr :=
-  value.extra
-
-@[export ffi_get_next_pgNotify]
-def ffi_get_next_pgNotify (value : pgNotify) : pgNotifyPtr :=
-  value.next
-
 @[extern "lean_ffi_PQnotifies"]
 opaque PQnotifies : @& pg_connPtr -> IO (Option pgNotify)
 
@@ -822,8 +802,8 @@ opaque pg_valid_server_encoding_id : @& Int -> IO Int
 @[extern "lean_ffi_PQdefaultSSLKeyPassHook_OpenSSL"]
 opaque PQdefaultSSLKeyPassHook_OpenSSL : @& CharPtr -> @& Int -> @& pg_connPtr -> IO Int
 
-@[extern "lean_ffi_lean_ffi_char_ptr_to_string"]
-opaque lean_ffi_char_ptr_to_string : @& CharPtr -> IO (Option String)
+@[extern "lean_ffi_leanCBCharPtrToString"]
+opaque leanCBCharPtrToString : @& CharPtr -> IO (Option String)
 
 structure _PQconninfoOption where
   keyword : CharPtr
@@ -833,38 +813,6 @@ structure _PQconninfoOption where
   label : CharPtr
   dispchar : CharPtr
   dispsize : Int
-
-@[export ffi_to__PQconninfoOption]
-def ffi_to__PQconninfoOption (keyword : CharPtr) (envvar : CharPtr) (compiled : CharPtr) (val : CharPtr) (label : CharPtr) (dispchar : CharPtr) (dispsize : Int) : _PQconninfoOption :=
-  { keyword := keyword, envvar := envvar, compiled := compiled, val := val, label := label, dispchar := dispchar, dispsize := dispsize }
-
-@[export ffi_get_keyword__PQconninfoOption]
-def ffi_get_keyword__PQconninfoOption (value : _PQconninfoOption) : CharPtr :=
-  value.keyword
-
-@[export ffi_get_envvar__PQconninfoOption]
-def ffi_get_envvar__PQconninfoOption (value : _PQconninfoOption) : CharPtr :=
-  value.envvar
-
-@[export ffi_get_compiled__PQconninfoOption]
-def ffi_get_compiled__PQconninfoOption (value : _PQconninfoOption) : CharPtr :=
-  value.compiled
-
-@[export ffi_get_val__PQconninfoOption]
-def ffi_get_val__PQconninfoOption (value : _PQconninfoOption) : CharPtr :=
-  value.val
-
-@[export ffi_get_label__PQconninfoOption]
-def ffi_get_label__PQconninfoOption (value : _PQconninfoOption) : CharPtr :=
-  value.label
-
-@[export ffi_get_dispchar__PQconninfoOption]
-def ffi_get_dispchar__PQconninfoOption (value : _PQconninfoOption) : CharPtr :=
-  value.dispchar
-
-@[export ffi_get_dispsize__PQconninfoOption]
-def ffi_get_dispsize__PQconninfoOption (value : _PQconninfoOption) : Int :=
-  value.dispsize
 
 @[extern "lean_ffi_PQconndefaults_"]
 opaque PQconndefaults_ : IO (Array _PQconninfoOption × _PQconninfoOptionPtr)
@@ -880,26 +828,6 @@ structure PGparam where
   paramValue : CharPtr
   paramLength : Int
   paramFormat : Int
-
-@[export ffi_to_PGparam]
-def ffi_to_PGparam (paramType : Nat) (paramValue : CharPtr) (paramLength : Int) (paramFormat : Int) : PGparam :=
-  { paramType := paramType, paramValue := paramValue, paramLength := paramLength, paramFormat := paramFormat }
-
-@[export ffi_get_paramType_PGparam]
-def ffi_get_paramType_PGparam (value : PGparam) : Nat :=
-  value.paramType
-
-@[export ffi_get_paramValue_PGparam]
-def ffi_get_paramValue_PGparam (value : PGparam) : CharPtr :=
-  value.paramValue
-
-@[export ffi_get_paramLength_PGparam]
-def ffi_get_paramLength_PGparam (value : PGparam) : Int :=
-  value.paramLength
-
-@[export ffi_get_paramFormat_PGparam]
-def ffi_get_paramFormat_PGparam (value : PGparam) : Int :=
-  value.paramFormat
 
 @[extern "lean_ffi_PQmakeTextParam_"]
 opaque PQmakeTextParam_ : @& Nat -> @& String -> IO PGparam
@@ -927,3 +855,6 @@ opaque PQgetTextValue_ : @& pg_resultPtr -> @& Int -> @& Int -> IO (Option Strin
 
 @[extern "lean_ffi_PQgetBinaryValue_"]
 opaque PQgetBinaryValue_ : @& pg_resultPtr -> @& Int -> @& Int -> IO (Option ByteArray)
+
+@[extern "lean_ffi_PQisResultNull"]
+opaque PQisResultNull : @& pg_resultPtr -> IO Int
