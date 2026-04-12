@@ -17,26 +17,6 @@ inductive PostgresPollingStatusType where
   | other (value : Int)
   deriving Repr, BEq
 
-@[export ffi_to_PostgresPollingStatusType]
-def ffi_to_PostgresPollingStatusType (value : Int) : PostgresPollingStatusType :=
-  match value with
-  | 0 => .PGRES_POLLING_FAILED
-  | 1 => .PGRES_POLLING_READING
-  | 2 => .PGRES_POLLING_WRITING
-  | 3 => .PGRES_POLLING_OK
-  | 4 => .PGRES_POLLING_ACTIVE
-  | other => .other other
-
-@[export ffi_from_PostgresPollingStatusType]
-def ffi_from_PostgresPollingStatusType (value : PostgresPollingStatusType) : Int :=
-  match value with
-  | .PGRES_POLLING_FAILED => 0
-  | .PGRES_POLLING_READING => 1
-  | .PGRES_POLLING_WRITING => 2
-  | .PGRES_POLLING_OK => 3
-  | .PGRES_POLLING_ACTIVE => 4
-  | .other other => other
-
 @[extern "lean_ffi_PQconnectPoll"]
 opaque PQconnectPoll : @& pg_connPtr -> IO PostgresPollingStatusType
 
@@ -99,48 +79,6 @@ inductive ConnStatusType where
   | CONNECTION_AUTHENTICATING
   | other (value : Int)
   deriving Repr, BEq
-
-@[export ffi_to_ConnStatusType]
-def ffi_to_ConnStatusType (value : Int) : ConnStatusType :=
-  match value with
-  | 0 => .CONNECTION_OK
-  | 1 => .CONNECTION_BAD
-  | 2 => .CONNECTION_STARTED
-  | 3 => .CONNECTION_MADE
-  | 4 => .CONNECTION_AWAITING_RESPONSE
-  | 5 => .CONNECTION_AUTH_OK
-  | 6 => .CONNECTION_SETENV
-  | 7 => .CONNECTION_SSL_STARTUP
-  | 8 => .CONNECTION_NEEDED
-  | 9 => .CONNECTION_CHECK_WRITABLE
-  | 10 => .CONNECTION_CONSUME
-  | 11 => .CONNECTION_GSS_STARTUP
-  | 12 => .CONNECTION_CHECK_TARGET
-  | 13 => .CONNECTION_CHECK_STANDBY
-  | 14 => .CONNECTION_ALLOCATED
-  | 15 => .CONNECTION_AUTHENTICATING
-  | other => .other other
-
-@[export ffi_from_ConnStatusType]
-def ffi_from_ConnStatusType (value : ConnStatusType) : Int :=
-  match value with
-  | .CONNECTION_OK => 0
-  | .CONNECTION_BAD => 1
-  | .CONNECTION_STARTED => 2
-  | .CONNECTION_MADE => 3
-  | .CONNECTION_AWAITING_RESPONSE => 4
-  | .CONNECTION_AUTH_OK => 5
-  | .CONNECTION_SETENV => 6
-  | .CONNECTION_SSL_STARTUP => 7
-  | .CONNECTION_NEEDED => 8
-  | .CONNECTION_CHECK_WRITABLE => 9
-  | .CONNECTION_CONSUME => 10
-  | .CONNECTION_GSS_STARTUP => 11
-  | .CONNECTION_CHECK_TARGET => 12
-  | .CONNECTION_CHECK_STANDBY => 13
-  | .CONNECTION_ALLOCATED => 14
-  | .CONNECTION_AUTHENTICATING => 15
-  | .other other => other
 
 @[extern "lean_ffi_PQcancelStatus"]
 opaque PQcancelStatus : @& pg_cancel_connPtr -> IO ConnStatusType
@@ -207,26 +145,6 @@ inductive PGTransactionStatusType where
   | other (value : Int)
   deriving Repr, BEq
 
-@[export ffi_to_PGTransactionStatusType]
-def ffi_to_PGTransactionStatusType (value : Int) : PGTransactionStatusType :=
-  match value with
-  | 0 => .PQTRANS_IDLE
-  | 1 => .PQTRANS_ACTIVE
-  | 2 => .PQTRANS_INTRANS
-  | 3 => .PQTRANS_INERROR
-  | 4 => .PQTRANS_UNKNOWN
-  | other => .other other
-
-@[export ffi_from_PGTransactionStatusType]
-def ffi_from_PGTransactionStatusType (value : PGTransactionStatusType) : Int :=
-  match value with
-  | .PQTRANS_IDLE => 0
-  | .PQTRANS_ACTIVE => 1
-  | .PQTRANS_INTRANS => 2
-  | .PQTRANS_INERROR => 3
-  | .PQTRANS_UNKNOWN => 4
-  | .other other => other
-
 @[extern "lean_ffi_PQtransactionStatus"]
 opaque PQtransactionStatus : @& pg_connPtr -> IO PGTransactionStatusType
 
@@ -257,22 +175,6 @@ inductive PGpipelineStatus where
   | PQ_PIPELINE_ABORTED
   | other (value : Int)
   deriving Repr, BEq
-
-@[export ffi_to_PGpipelineStatus]
-def ffi_to_PGpipelineStatus (value : Int) : PGpipelineStatus :=
-  match value with
-  | 0 => .PQ_PIPELINE_OFF
-  | 1 => .PQ_PIPELINE_ON
-  | 2 => .PQ_PIPELINE_ABORTED
-  | other => .other other
-
-@[export ffi_from_PGpipelineStatus]
-def ffi_from_PGpipelineStatus (value : PGpipelineStatus) : Int :=
-  match value with
-  | .PQ_PIPELINE_OFF => 0
-  | .PQ_PIPELINE_ON => 1
-  | .PQ_PIPELINE_ABORTED => 2
-  | .other other => other
 
 @[extern "lean_ffi_PQpipelineStatus"]
 opaque PQpipelineStatus : @& pg_connPtr -> IO PGpipelineStatus
@@ -323,24 +225,6 @@ inductive PGVerbosity where
   | other (value : Int)
   deriving Repr, BEq
 
-@[export ffi_to_PGVerbosity]
-def ffi_to_PGVerbosity (value : Int) : PGVerbosity :=
-  match value with
-  | 0 => .PQERRORS_TERSE
-  | 1 => .PQERRORS_DEFAULT
-  | 2 => .PQERRORS_VERBOSE
-  | 3 => .PQERRORS_SQLSTATE
-  | other => .other other
-
-@[export ffi_from_PGVerbosity]
-def ffi_from_PGVerbosity (value : PGVerbosity) : Int :=
-  match value with
-  | .PQERRORS_TERSE => 0
-  | .PQERRORS_DEFAULT => 1
-  | .PQERRORS_VERBOSE => 2
-  | .PQERRORS_SQLSTATE => 3
-  | .other other => other
-
 @[extern "lean_ffi_PQsetErrorVerbosity"]
 opaque PQsetErrorVerbosity : @& pg_connPtr -> @& PGVerbosity -> IO PGVerbosity
 
@@ -350,22 +234,6 @@ inductive PGContextVisibility where
   | PQSHOW_CONTEXT_ALWAYS
   | other (value : Int)
   deriving Repr, BEq
-
-@[export ffi_to_PGContextVisibility]
-def ffi_to_PGContextVisibility (value : Int) : PGContextVisibility :=
-  match value with
-  | 0 => .PQSHOW_CONTEXT_NEVER
-  | 1 => .PQSHOW_CONTEXT_ERRORS
-  | 2 => .PQSHOW_CONTEXT_ALWAYS
-  | other => .other other
-
-@[export ffi_from_PGContextVisibility]
-def ffi_from_PGContextVisibility (value : PGContextVisibility) : Int :=
-  match value with
-  | .PQSHOW_CONTEXT_NEVER => 0
-  | .PQSHOW_CONTEXT_ERRORS => 1
-  | .PQSHOW_CONTEXT_ALWAYS => 2
-  | .other other => other
 
 @[extern "lean_ffi_PQsetErrorContextVisibility"]
 opaque PQsetErrorContextVisibility : @& pg_connPtr -> @& PGContextVisibility -> IO PGContextVisibility
@@ -465,24 +333,6 @@ inductive PGPing where
   | other (value : Int)
   deriving Repr, BEq
 
-@[export ffi_to_PGPing]
-def ffi_to_PGPing (value : Int) : PGPing :=
-  match value with
-  | 0 => .PQPING_OK
-  | 1 => .PQPING_REJECT
-  | 2 => .PQPING_NO_RESPONSE
-  | 3 => .PQPING_NO_ATTEMPT
-  | other => .other other
-
-@[export ffi_from_PGPing]
-def ffi_from_PGPing (value : PGPing) : Int :=
-  match value with
-  | .PQPING_OK => 0
-  | .PQPING_REJECT => 1
-  | .PQPING_NO_RESPONSE => 2
-  | .PQPING_NO_ATTEMPT => 3
-  | .other other => other
-
 @[extern "lean_ffi_PQping"]
 opaque PQping : @& String -> IO PGPing
 
@@ -515,42 +365,6 @@ inductive ExecStatusType where
   | PGRES_TUPLES_CHUNK
   | other (value : Int)
   deriving Repr, BEq
-
-@[export ffi_to_ExecStatusType]
-def ffi_to_ExecStatusType (value : Int) : ExecStatusType :=
-  match value with
-  | 0 => .PGRES_EMPTY_QUERY
-  | 1 => .PGRES_COMMAND_OK
-  | 2 => .PGRES_TUPLES_OK
-  | 3 => .PGRES_COPY_OUT
-  | 4 => .PGRES_COPY_IN
-  | 5 => .PGRES_BAD_RESPONSE
-  | 6 => .PGRES_NONFATAL_ERROR
-  | 7 => .PGRES_FATAL_ERROR
-  | 8 => .PGRES_COPY_BOTH
-  | 9 => .PGRES_SINGLE_TUPLE
-  | 10 => .PGRES_PIPELINE_SYNC
-  | 11 => .PGRES_PIPELINE_ABORTED
-  | 12 => .PGRES_TUPLES_CHUNK
-  | other => .other other
-
-@[export ffi_from_ExecStatusType]
-def ffi_from_ExecStatusType (value : ExecStatusType) : Int :=
-  match value with
-  | .PGRES_EMPTY_QUERY => 0
-  | .PGRES_COMMAND_OK => 1
-  | .PGRES_TUPLES_OK => 2
-  | .PGRES_COPY_OUT => 3
-  | .PGRES_COPY_IN => 4
-  | .PGRES_BAD_RESPONSE => 5
-  | .PGRES_NONFATAL_ERROR => 6
-  | .PGRES_FATAL_ERROR => 7
-  | .PGRES_COPY_BOTH => 8
-  | .PGRES_SINGLE_TUPLE => 9
-  | .PGRES_PIPELINE_SYNC => 10
-  | .PGRES_PIPELINE_ABORTED => 11
-  | .PGRES_TUPLES_CHUNK => 12
-  | .other other => other
 
 @[extern "lean_ffi_PQresultStatus"]
 opaque PQresultStatus : @& pg_resultPtr -> IO ExecStatusType
@@ -772,20 +586,6 @@ inductive PGauthData where
   | PQAUTHDATA_OAUTH_BEARER_TOKEN
   | other (value : Int)
   deriving Repr, BEq
-
-@[export ffi_to_PGauthData]
-def ffi_to_PGauthData (value : Int) : PGauthData :=
-  match value with
-  | 0 => .PQAUTHDATA_PROMPT_OAUTH_DEVICE
-  | 1 => .PQAUTHDATA_OAUTH_BEARER_TOKEN
-  | other => .other other
-
-@[export ffi_from_PGauthData]
-def ffi_from_PGauthData (value : PGauthData) : Int :=
-  match value with
-  | .PQAUTHDATA_PROMPT_OAUTH_DEVICE => 0
-  | .PQAUTHDATA_OAUTH_BEARER_TOKEN => 1
-  | .other other => other
 
 @[extern "lean_ffi_PQdefaultAuthDataHook"]
 opaque PQdefaultAuthDataHook : @& PGauthData -> @& pg_connPtr -> @& VoidPtr -> IO Int

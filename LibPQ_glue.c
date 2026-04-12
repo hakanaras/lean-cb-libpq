@@ -160,15 +160,51 @@ lean_obj_res lean_ffi_PQconnectStartParams(b_lean_obj_arg lean_0_keywords, b_lea
     return lean_io_result_mk_ok(lean_box_usize((size_t)(c_result)));
 }
 
-extern lean_obj_res ffi_to_PostgresPollingStatusType(lean_obj_arg value);
-extern lean_obj_res ffi_from_PostgresPollingStatusType(lean_obj_arg value);
+static inline lean_obj_res lean_ffi_enum_to_PostgresPollingStatusType(int64_t value) {
+    if (value == 0) {
+        return lean_box(0);
+    }
+    if (value == 1) {
+        return lean_box(1);
+    }
+    if (value == 2) {
+        return lean_box(2);
+    }
+    if (value == 3) {
+        return lean_box(3);
+    }
+    if (value == 4) {
+        return lean_box(4);
+    }
+    lean_obj_res result = lean_alloc_ctor(5, 1, 0);
+    lean_ctor_set(result, 0, lean_int64_to_int(value));
+    return result;
+}
+
+static inline int64_t lean_ffi_enum_from_PostgresPollingStatusType(b_lean_obj_arg value) {
+    switch (lean_obj_tag(value)) {
+    case 0:
+        return 0;
+    case 1:
+        return 1;
+    case 2:
+        return 2;
+    case 3:
+        return 3;
+    case 4:
+        return 4;
+    case 5:
+        return (int64_t)lean_int64_of_int(lean_ctor_get(value, 0));
+    default:
+        lean_internal_panic("invalid constructor tag for PostgresPollingStatusType");
+    }
+}
 
 lean_obj_res lean_ffi_PQconnectPoll(b_lean_obj_arg lean_0_conn, lean_obj_arg world) {
     (void)world;
     PostgresPollingStatusType c_result = PQconnectPoll((struct pg_conn*)lean_unbox_usize(lean_0_conn));
-    lean_obj_res ffi_enum_value_0 = lean_int64_to_int((int64_t)(c_result));
-    lean_obj_res ffi_lean_result_1 = ffi_to_PostgresPollingStatusType(ffi_enum_value_0);
-    return lean_io_result_mk_ok(ffi_lean_result_1);
+    lean_obj_res ffi_lean_result_0 = lean_ffi_enum_to_PostgresPollingStatusType((int64_t)(c_result));
+    return lean_io_result_mk_ok(ffi_lean_result_0);
 }
 
 lean_obj_res lean_ffi_PQconnectdb(b_lean_obj_arg lean_0_conninfo, lean_obj_arg world) {
@@ -259,9 +295,8 @@ lean_obj_res lean_ffi_PQresetStart(b_lean_obj_arg lean_0_conn, lean_obj_arg worl
 lean_obj_res lean_ffi_PQresetPoll(b_lean_obj_arg lean_0_conn, lean_obj_arg world) {
     (void)world;
     PostgresPollingStatusType c_result = PQresetPoll((struct pg_conn*)lean_unbox_usize(lean_0_conn));
-    lean_obj_res ffi_enum_value_0 = lean_int64_to_int((int64_t)(c_result));
-    lean_obj_res ffi_lean_result_1 = ffi_to_PostgresPollingStatusType(ffi_enum_value_0);
-    return lean_io_result_mk_ok(ffi_lean_result_1);
+    lean_obj_res ffi_lean_result_0 = lean_ffi_enum_to_PostgresPollingStatusType((int64_t)(c_result));
+    return lean_io_result_mk_ok(ffi_lean_result_0);
 }
 
 lean_obj_res lean_ffi_PQreset(b_lean_obj_arg lean_0_conn, lean_obj_arg world) {
@@ -291,20 +326,110 @@ lean_obj_res lean_ffi_PQcancelBlocking(b_lean_obj_arg lean_0_cancelConn, lean_ob
 lean_obj_res lean_ffi_PQcancelPoll(b_lean_obj_arg lean_0_cancelConn, lean_obj_arg world) {
     (void)world;
     PostgresPollingStatusType c_result = PQcancelPoll((struct pg_cancel_conn*)lean_unbox_usize(lean_0_cancelConn));
-    lean_obj_res ffi_enum_value_0 = lean_int64_to_int((int64_t)(c_result));
-    lean_obj_res ffi_lean_result_1 = ffi_to_PostgresPollingStatusType(ffi_enum_value_0);
-    return lean_io_result_mk_ok(ffi_lean_result_1);
+    lean_obj_res ffi_lean_result_0 = lean_ffi_enum_to_PostgresPollingStatusType((int64_t)(c_result));
+    return lean_io_result_mk_ok(ffi_lean_result_0);
 }
 
-extern lean_obj_res ffi_to_ConnStatusType(lean_obj_arg value);
-extern lean_obj_res ffi_from_ConnStatusType(lean_obj_arg value);
+static inline lean_obj_res lean_ffi_enum_to_ConnStatusType(int64_t value) {
+    if (value == 0) {
+        return lean_box(0);
+    }
+    if (value == 1) {
+        return lean_box(1);
+    }
+    if (value == 2) {
+        return lean_box(2);
+    }
+    if (value == 3) {
+        return lean_box(3);
+    }
+    if (value == 4) {
+        return lean_box(4);
+    }
+    if (value == 5) {
+        return lean_box(5);
+    }
+    if (value == 6) {
+        return lean_box(6);
+    }
+    if (value == 7) {
+        return lean_box(7);
+    }
+    if (value == 8) {
+        return lean_box(8);
+    }
+    if (value == 9) {
+        return lean_box(9);
+    }
+    if (value == 10) {
+        return lean_box(10);
+    }
+    if (value == 11) {
+        return lean_box(11);
+    }
+    if (value == 12) {
+        return lean_box(12);
+    }
+    if (value == 13) {
+        return lean_box(13);
+    }
+    if (value == 14) {
+        return lean_box(14);
+    }
+    if (value == 15) {
+        return lean_box(15);
+    }
+    lean_obj_res result = lean_alloc_ctor(16, 1, 0);
+    lean_ctor_set(result, 0, lean_int64_to_int(value));
+    return result;
+}
+
+static inline int64_t lean_ffi_enum_from_ConnStatusType(b_lean_obj_arg value) {
+    switch (lean_obj_tag(value)) {
+    case 0:
+        return 0;
+    case 1:
+        return 1;
+    case 2:
+        return 2;
+    case 3:
+        return 3;
+    case 4:
+        return 4;
+    case 5:
+        return 5;
+    case 6:
+        return 6;
+    case 7:
+        return 7;
+    case 8:
+        return 8;
+    case 9:
+        return 9;
+    case 10:
+        return 10;
+    case 11:
+        return 11;
+    case 12:
+        return 12;
+    case 13:
+        return 13;
+    case 14:
+        return 14;
+    case 15:
+        return 15;
+    case 16:
+        return (int64_t)lean_int64_of_int(lean_ctor_get(value, 0));
+    default:
+        lean_internal_panic("invalid constructor tag for ConnStatusType");
+    }
+}
 
 lean_obj_res lean_ffi_PQcancelStatus(b_lean_obj_arg lean_0_cancelConn, lean_obj_arg world) {
     (void)world;
     ConnStatusType c_result = PQcancelStatus((const struct pg_cancel_conn*)lean_unbox_usize(lean_0_cancelConn));
-    lean_obj_res ffi_enum_value_0 = lean_int64_to_int((int64_t)(c_result));
-    lean_obj_res ffi_lean_result_1 = ffi_to_ConnStatusType(ffi_enum_value_0);
-    return lean_io_result_mk_ok(ffi_lean_result_1);
+    lean_obj_res ffi_lean_result_0 = lean_ffi_enum_to_ConnStatusType((int64_t)(c_result));
+    return lean_io_result_mk_ok(ffi_lean_result_0);
 }
 
 lean_obj_res lean_ffi_PQcancelSocket(b_lean_obj_arg lean_0_cancelConn, lean_obj_arg world) {
@@ -422,20 +547,55 @@ lean_obj_res lean_ffi_PQoptions(b_lean_obj_arg lean_0_conn, lean_obj_arg world) 
 lean_obj_res lean_ffi_PQstatus(b_lean_obj_arg lean_0_conn, lean_obj_arg world) {
     (void)world;
     ConnStatusType c_result = PQstatus((const struct pg_conn*)lean_unbox_usize(lean_0_conn));
-    lean_obj_res ffi_enum_value_0 = lean_int64_to_int((int64_t)(c_result));
-    lean_obj_res ffi_lean_result_1 = ffi_to_ConnStatusType(ffi_enum_value_0);
-    return lean_io_result_mk_ok(ffi_lean_result_1);
+    lean_obj_res ffi_lean_result_0 = lean_ffi_enum_to_ConnStatusType((int64_t)(c_result));
+    return lean_io_result_mk_ok(ffi_lean_result_0);
 }
 
-extern lean_obj_res ffi_to_PGTransactionStatusType(lean_obj_arg value);
-extern lean_obj_res ffi_from_PGTransactionStatusType(lean_obj_arg value);
+static inline lean_obj_res lean_ffi_enum_to_PGTransactionStatusType(int64_t value) {
+    if (value == 0) {
+        return lean_box(0);
+    }
+    if (value == 1) {
+        return lean_box(1);
+    }
+    if (value == 2) {
+        return lean_box(2);
+    }
+    if (value == 3) {
+        return lean_box(3);
+    }
+    if (value == 4) {
+        return lean_box(4);
+    }
+    lean_obj_res result = lean_alloc_ctor(5, 1, 0);
+    lean_ctor_set(result, 0, lean_int64_to_int(value));
+    return result;
+}
+
+static inline int64_t lean_ffi_enum_from_PGTransactionStatusType(b_lean_obj_arg value) {
+    switch (lean_obj_tag(value)) {
+    case 0:
+        return 0;
+    case 1:
+        return 1;
+    case 2:
+        return 2;
+    case 3:
+        return 3;
+    case 4:
+        return 4;
+    case 5:
+        return (int64_t)lean_int64_of_int(lean_ctor_get(value, 0));
+    default:
+        lean_internal_panic("invalid constructor tag for PGTransactionStatusType");
+    }
+}
 
 lean_obj_res lean_ffi_PQtransactionStatus(b_lean_obj_arg lean_0_conn, lean_obj_arg world) {
     (void)world;
     PGTransactionStatusType c_result = PQtransactionStatus((const struct pg_conn*)lean_unbox_usize(lean_0_conn));
-    lean_obj_res ffi_enum_value_0 = lean_int64_to_int((int64_t)(c_result));
-    lean_obj_res ffi_lean_result_1 = ffi_to_PGTransactionStatusType(ffi_enum_value_0);
-    return lean_io_result_mk_ok(ffi_lean_result_1);
+    lean_obj_res ffi_lean_result_0 = lean_ffi_enum_to_PGTransactionStatusType((int64_t)(c_result));
+    return lean_io_result_mk_ok(ffi_lean_result_0);
 }
 
 lean_obj_res lean_ffi_PQparameterStatus(b_lean_obj_arg lean_0_conn, b_lean_obj_arg lean_1_paramName, lean_obj_arg world) {
@@ -491,15 +651,41 @@ lean_obj_res lean_ffi_PQbackendPID(b_lean_obj_arg lean_0_conn, lean_obj_arg worl
     return lean_io_result_mk_ok(lean_int64_to_int((int64_t)(c_result)));
 }
 
-extern lean_obj_res ffi_to_PGpipelineStatus(lean_obj_arg value);
-extern lean_obj_res ffi_from_PGpipelineStatus(lean_obj_arg value);
+static inline lean_obj_res lean_ffi_enum_to_PGpipelineStatus(int64_t value) {
+    if (value == 0) {
+        return lean_box(0);
+    }
+    if (value == 1) {
+        return lean_box(1);
+    }
+    if (value == 2) {
+        return lean_box(2);
+    }
+    lean_obj_res result = lean_alloc_ctor(3, 1, 0);
+    lean_ctor_set(result, 0, lean_int64_to_int(value));
+    return result;
+}
+
+static inline int64_t lean_ffi_enum_from_PGpipelineStatus(b_lean_obj_arg value) {
+    switch (lean_obj_tag(value)) {
+    case 0:
+        return 0;
+    case 1:
+        return 1;
+    case 2:
+        return 2;
+    case 3:
+        return (int64_t)lean_int64_of_int(lean_ctor_get(value, 0));
+    default:
+        lean_internal_panic("invalid constructor tag for PGpipelineStatus");
+    }
+}
 
 lean_obj_res lean_ffi_PQpipelineStatus(b_lean_obj_arg lean_0_conn, lean_obj_arg world) {
     (void)world;
     PGpipelineStatus c_result = PQpipelineStatus((const struct pg_conn*)lean_unbox_usize(lean_0_conn));
-    lean_obj_res ffi_enum_value_0 = lean_int64_to_int((int64_t)(c_result));
-    lean_obj_res ffi_lean_result_1 = ffi_to_PGpipelineStatus(ffi_enum_value_0);
-    return lean_io_result_mk_ok(ffi_lean_result_1);
+    lean_obj_res ffi_lean_result_0 = lean_ffi_enum_to_PGpipelineStatus((int64_t)(c_result));
+    return lean_io_result_mk_ok(ffi_lean_result_0);
 }
 
 lean_obj_res lean_ffi_PQconnectionNeedsPassword(b_lean_obj_arg lean_0_conn, lean_obj_arg world) {
@@ -597,34 +783,83 @@ lean_obj_res lean_ffi_PQgetgssctx(b_lean_obj_arg lean_0_conn, lean_obj_arg world
     return lean_io_result_mk_ok(lean_box_usize((size_t)(c_result)));
 }
 
-extern lean_obj_res ffi_to_PGVerbosity(lean_obj_arg value);
-extern lean_obj_res ffi_from_PGVerbosity(lean_obj_arg value);
+static inline lean_obj_res lean_ffi_enum_to_PGVerbosity(int64_t value) {
+    if (value == 0) {
+        return lean_box(0);
+    }
+    if (value == 1) {
+        return lean_box(1);
+    }
+    if (value == 2) {
+        return lean_box(2);
+    }
+    if (value == 3) {
+        return lean_box(3);
+    }
+    lean_obj_res result = lean_alloc_ctor(4, 1, 0);
+    lean_ctor_set(result, 0, lean_int64_to_int(value));
+    return result;
+}
+
+static inline int64_t lean_ffi_enum_from_PGVerbosity(b_lean_obj_arg value) {
+    switch (lean_obj_tag(value)) {
+    case 0:
+        return 0;
+    case 1:
+        return 1;
+    case 2:
+        return 2;
+    case 3:
+        return 3;
+    case 4:
+        return (int64_t)lean_int64_of_int(lean_ctor_get(value, 0));
+    default:
+        lean_internal_panic("invalid constructor tag for PGVerbosity");
+    }
+}
 
 lean_obj_res lean_ffi_PQsetErrorVerbosity(b_lean_obj_arg lean_0_conn, b_lean_obj_arg lean_1_verbosity, lean_obj_arg world) {
     (void)world;
-    lean_object * ffi_enum_arg_0 = lean_1_verbosity;
-    lean_inc(ffi_enum_arg_0);
-    lean_obj_res ffi_enum_int_1 = ffi_from_PGVerbosity(ffi_enum_arg_0);
-    PGVerbosity c_result = PQsetErrorVerbosity((struct pg_conn*)lean_unbox_usize(lean_0_conn), (PGVerbosity)lean_scalar_to_int64(ffi_enum_int_1));
-    lean_dec(ffi_enum_int_1);
-    lean_obj_res ffi_enum_value_2 = lean_int64_to_int((int64_t)(c_result));
-    lean_obj_res ffi_lean_result_3 = ffi_to_PGVerbosity(ffi_enum_value_2);
-    return lean_io_result_mk_ok(ffi_lean_result_3);
+    PGVerbosity c_result = PQsetErrorVerbosity((struct pg_conn*)lean_unbox_usize(lean_0_conn), (PGVerbosity)lean_ffi_enum_from_PGVerbosity(lean_1_verbosity));
+    lean_obj_res ffi_lean_result_0 = lean_ffi_enum_to_PGVerbosity((int64_t)(c_result));
+    return lean_io_result_mk_ok(ffi_lean_result_0);
 }
 
-extern lean_obj_res ffi_to_PGContextVisibility(lean_obj_arg value);
-extern lean_obj_res ffi_from_PGContextVisibility(lean_obj_arg value);
+static inline lean_obj_res lean_ffi_enum_to_PGContextVisibility(int64_t value) {
+    if (value == 0) {
+        return lean_box(0);
+    }
+    if (value == 1) {
+        return lean_box(1);
+    }
+    if (value == 2) {
+        return lean_box(2);
+    }
+    lean_obj_res result = lean_alloc_ctor(3, 1, 0);
+    lean_ctor_set(result, 0, lean_int64_to_int(value));
+    return result;
+}
+
+static inline int64_t lean_ffi_enum_from_PGContextVisibility(b_lean_obj_arg value) {
+    switch (lean_obj_tag(value)) {
+    case 0:
+        return 0;
+    case 1:
+        return 1;
+    case 2:
+        return 2;
+    case 3:
+        return (int64_t)lean_int64_of_int(lean_ctor_get(value, 0));
+    default:
+        lean_internal_panic("invalid constructor tag for PGContextVisibility");
+    }
+}
 
 lean_obj_res lean_ffi_PQsetErrorContextVisibility(b_lean_obj_arg lean_0_conn, b_lean_obj_arg lean_1_show_context, lean_obj_arg world) {
     (void)world;
-    lean_object * ffi_enum_arg_0 = lean_1_show_context;
-    lean_inc(ffi_enum_arg_0);
-    lean_obj_res ffi_enum_int_1 = ffi_from_PGContextVisibility(ffi_enum_arg_0);
-    PGContextVisibility c_result = PQsetErrorContextVisibility((struct pg_conn*)lean_unbox_usize(lean_0_conn), (PGContextVisibility)lean_scalar_to_int64(ffi_enum_int_1));
-    lean_dec(ffi_enum_int_1);
-    lean_obj_res ffi_enum_value_2 = lean_int64_to_int((int64_t)(c_result));
-    lean_obj_res ffi_lean_result_3 = ffi_to_PGContextVisibility(ffi_enum_value_2);
-    return lean_io_result_mk_ok(ffi_lean_result_3);
+    PGContextVisibility c_result = PQsetErrorContextVisibility((struct pg_conn*)lean_unbox_usize(lean_0_conn), (PGContextVisibility)lean_ffi_enum_from_PGContextVisibility(lean_1_show_context));
+    lean_obj_res ffi_lean_result_0 = lean_ffi_enum_to_PGContextVisibility((int64_t)(c_result));
+    return lean_io_result_mk_ok(ffi_lean_result_0);
 }
 
 /* Omitted PQsetNoticeReceiver: type is not pointer-like */
@@ -842,8 +1077,40 @@ lean_obj_res lean_ffi_PQisthreadsafe(lean_obj_arg world) {
     return lean_io_result_mk_ok(lean_int64_to_int((int64_t)(c_result)));
 }
 
-extern lean_obj_res ffi_to_PGPing(lean_obj_arg value);
-extern lean_obj_res ffi_from_PGPing(lean_obj_arg value);
+static inline lean_obj_res lean_ffi_enum_to_PGPing(int64_t value) {
+    if (value == 0) {
+        return lean_box(0);
+    }
+    if (value == 1) {
+        return lean_box(1);
+    }
+    if (value == 2) {
+        return lean_box(2);
+    }
+    if (value == 3) {
+        return lean_box(3);
+    }
+    lean_obj_res result = lean_alloc_ctor(4, 1, 0);
+    lean_ctor_set(result, 0, lean_int64_to_int(value));
+    return result;
+}
+
+static inline int64_t lean_ffi_enum_from_PGPing(b_lean_obj_arg value) {
+    switch (lean_obj_tag(value)) {
+    case 0:
+        return 0;
+    case 1:
+        return 1;
+    case 2:
+        return 2;
+    case 3:
+        return 3;
+    case 4:
+        return (int64_t)lean_int64_of_int(lean_ctor_get(value, 0));
+    default:
+        lean_internal_panic("invalid constructor tag for PGPing");
+    }
+}
 
 lean_obj_res lean_ffi_PQping(b_lean_obj_arg lean_0_conninfo, lean_obj_arg world) {
     (void)world;
@@ -851,9 +1118,8 @@ lean_obj_res lean_ffi_PQping(b_lean_obj_arg lean_0_conninfo, lean_obj_arg world)
     char * ffi_string_cstr_1 = lean_ffi_copy_lean_string(lean_0_conninfo, &ffi_string_bytes_0);
     PGPing c_result = PQping(ffi_string_cstr_1);
     free((void *)ffi_string_cstr_1);
-    lean_obj_res ffi_enum_value_2 = lean_int64_to_int((int64_t)(c_result));
-    lean_obj_res ffi_lean_result_3 = ffi_to_PGPing(ffi_enum_value_2);
-    return lean_io_result_mk_ok(ffi_lean_result_3);
+    lean_obj_res ffi_lean_result_2 = lean_ffi_enum_to_PGPing((int64_t)(c_result));
+    return lean_io_result_mk_ok(ffi_lean_result_2);
 }
 
 lean_obj_res lean_ffi_PQpingParams(b_lean_obj_arg lean_0_keywords, b_lean_obj_arg lean_1_values, b_lean_obj_arg lean_2_expand_dbname, lean_obj_arg world) {
@@ -887,9 +1153,8 @@ lean_obj_res lean_ffi_PQpingParams(b_lean_obj_arg lean_0_keywords, b_lean_obj_ar
         free((void *)ffi_array_data_1[ffi_i_2]);
     }
     free((void *)ffi_array_data_1);
-    lean_obj_res ffi_enum_value_8 = lean_int64_to_int((int64_t)(c_result));
-    lean_obj_res ffi_lean_result_9 = ffi_to_PGPing(ffi_enum_value_8);
-    return lean_io_result_mk_ok(ffi_lean_result_9);
+    lean_obj_res ffi_lean_result_8 = lean_ffi_enum_to_PGPing((int64_t)(c_result));
+    return lean_io_result_mk_ok(ffi_lean_result_8);
 }
 
 lean_obj_res lean_ffi_PQflush(b_lean_obj_arg lean_0_conn, lean_obj_arg world) {
@@ -904,26 +1169,98 @@ lean_obj_res lean_ffi_PQfn(b_lean_obj_arg lean_0_conn, b_lean_obj_arg lean_1_fni
     return lean_io_result_mk_ok(lean_box_usize((size_t)(c_result)));
 }
 
-extern lean_obj_res ffi_to_ExecStatusType(lean_obj_arg value);
-extern lean_obj_res ffi_from_ExecStatusType(lean_obj_arg value);
+static inline lean_obj_res lean_ffi_enum_to_ExecStatusType(int64_t value) {
+    if (value == 0) {
+        return lean_box(0);
+    }
+    if (value == 1) {
+        return lean_box(1);
+    }
+    if (value == 2) {
+        return lean_box(2);
+    }
+    if (value == 3) {
+        return lean_box(3);
+    }
+    if (value == 4) {
+        return lean_box(4);
+    }
+    if (value == 5) {
+        return lean_box(5);
+    }
+    if (value == 6) {
+        return lean_box(6);
+    }
+    if (value == 7) {
+        return lean_box(7);
+    }
+    if (value == 8) {
+        return lean_box(8);
+    }
+    if (value == 9) {
+        return lean_box(9);
+    }
+    if (value == 10) {
+        return lean_box(10);
+    }
+    if (value == 11) {
+        return lean_box(11);
+    }
+    if (value == 12) {
+        return lean_box(12);
+    }
+    lean_obj_res result = lean_alloc_ctor(13, 1, 0);
+    lean_ctor_set(result, 0, lean_int64_to_int(value));
+    return result;
+}
+
+static inline int64_t lean_ffi_enum_from_ExecStatusType(b_lean_obj_arg value) {
+    switch (lean_obj_tag(value)) {
+    case 0:
+        return 0;
+    case 1:
+        return 1;
+    case 2:
+        return 2;
+    case 3:
+        return 3;
+    case 4:
+        return 4;
+    case 5:
+        return 5;
+    case 6:
+        return 6;
+    case 7:
+        return 7;
+    case 8:
+        return 8;
+    case 9:
+        return 9;
+    case 10:
+        return 10;
+    case 11:
+        return 11;
+    case 12:
+        return 12;
+    case 13:
+        return (int64_t)lean_int64_of_int(lean_ctor_get(value, 0));
+    default:
+        lean_internal_panic("invalid constructor tag for ExecStatusType");
+    }
+}
 
 lean_obj_res lean_ffi_PQresultStatus(b_lean_obj_arg lean_0_res, lean_obj_arg world) {
     (void)world;
     ExecStatusType c_result = PQresultStatus((const struct pg_result*)lean_unbox_usize(lean_0_res));
-    lean_obj_res ffi_enum_value_0 = lean_int64_to_int((int64_t)(c_result));
-    lean_obj_res ffi_lean_result_1 = ffi_to_ExecStatusType(ffi_enum_value_0);
-    return lean_io_result_mk_ok(ffi_lean_result_1);
+    lean_obj_res ffi_lean_result_0 = lean_ffi_enum_to_ExecStatusType((int64_t)(c_result));
+    return lean_io_result_mk_ok(ffi_lean_result_0);
 }
 
 lean_obj_res lean_ffi_PQresStatus(b_lean_obj_arg lean_0_status, lean_obj_arg world) {
     (void)world;
-    lean_object * ffi_enum_arg_0 = lean_0_status;
-    lean_inc(ffi_enum_arg_0);
-    lean_obj_res ffi_enum_int_1 = ffi_from_ExecStatusType(ffi_enum_arg_0);
-    char* c_result = PQresStatus((ExecStatusType)lean_scalar_to_int64(ffi_enum_int_1));
-    lean_dec(ffi_enum_int_1);
-    lean_obj_res ffi_lean_result_2 = lean_mk_string(c_result == NULL ? "" : c_result);
-    return lean_io_result_mk_ok(ffi_lean_result_2);
+    char* c_result = PQresStatus((ExecStatusType)lean_ffi_enum_from_ExecStatusType(lean_0_status));
+    lean_obj_res ffi_lean_result_0 = lean_mk_string(c_result == NULL ? "" : c_result);
+    return lean_io_result_mk_ok(ffi_lean_result_0);
 }
 
 lean_obj_res lean_ffi_PQresultErrorMessage(b_lean_obj_arg lean_0_res, lean_obj_arg world) {
@@ -935,18 +1272,10 @@ lean_obj_res lean_ffi_PQresultErrorMessage(b_lean_obj_arg lean_0_res, lean_obj_a
 
 lean_obj_res lean_ffi_PQresultVerboseErrorMessage(b_lean_obj_arg lean_0_res, b_lean_obj_arg lean_1_verbosity, b_lean_obj_arg lean_2_show_context, lean_obj_arg world) {
     (void)world;
-    lean_object * ffi_enum_arg_0 = lean_1_verbosity;
-    lean_inc(ffi_enum_arg_0);
-    lean_obj_res ffi_enum_int_1 = ffi_from_PGVerbosity(ffi_enum_arg_0);
-    lean_object * ffi_enum_arg_2 = lean_2_show_context;
-    lean_inc(ffi_enum_arg_2);
-    lean_obj_res ffi_enum_int_3 = ffi_from_PGContextVisibility(ffi_enum_arg_2);
-    char* c_result = PQresultVerboseErrorMessage((const struct pg_result*)lean_unbox_usize(lean_0_res), (PGVerbosity)lean_scalar_to_int64(ffi_enum_int_1), (PGContextVisibility)lean_scalar_to_int64(ffi_enum_int_3));
-    lean_dec(ffi_enum_int_3);
-    lean_dec(ffi_enum_int_1);
-    lean_obj_res ffi_lean_result_4 = lean_mk_string(c_result == NULL ? "" : c_result);
+    char* c_result = PQresultVerboseErrorMessage((const struct pg_result*)lean_unbox_usize(lean_0_res), (PGVerbosity)lean_ffi_enum_from_PGVerbosity(lean_1_verbosity), (PGContextVisibility)lean_ffi_enum_from_PGContextVisibility(lean_2_show_context));
+    lean_obj_res ffi_lean_result_0 = lean_mk_string(c_result == NULL ? "" : c_result);
     PQfreemem((void *)c_result);
-    return lean_io_result_mk_ok(ffi_lean_result_4);
+    return lean_io_result_mk_ok(ffi_lean_result_0);
 }
 
 lean_obj_res lean_ffi_PQresultErrorField(b_lean_obj_arg lean_0_res, b_lean_obj_arg lean_1_fieldcode, lean_obj_arg world) {
@@ -1156,11 +1485,7 @@ lean_obj_res lean_ffi_PQfreemem(b_lean_obj_arg lean_0_ptr, lean_obj_arg world) {
 
 lean_obj_res lean_ffi_PQmakeEmptyPGresult(b_lean_obj_arg lean_0_conn, b_lean_obj_arg lean_1_status, lean_obj_arg world) {
     (void)world;
-    lean_object * ffi_enum_arg_0 = lean_1_status;
-    lean_inc(ffi_enum_arg_0);
-    lean_obj_res ffi_enum_int_1 = ffi_from_ExecStatusType(ffi_enum_arg_0);
-    struct pg_result* c_result = PQmakeEmptyPGresult((struct pg_conn*)lean_unbox_usize(lean_0_conn), (ExecStatusType)lean_scalar_to_int64(ffi_enum_int_1));
-    lean_dec(ffi_enum_int_1);
+    struct pg_result* c_result = PQmakeEmptyPGresult((struct pg_conn*)lean_unbox_usize(lean_0_conn), (ExecStatusType)lean_ffi_enum_from_ExecStatusType(lean_1_status));
     return lean_io_result_mk_ok(lean_box_usize((size_t)(c_result)));
 }
 
@@ -1413,16 +1738,34 @@ lean_obj_res lean_ffi_PQchangePassword(b_lean_obj_arg lean_0_conn, b_lean_obj_ar
 
 /* Omitted PQgetAuthDataHook: type is not pointer-like */
 
-extern lean_obj_res ffi_to_PGauthData(lean_obj_arg value);
-extern lean_obj_res ffi_from_PGauthData(lean_obj_arg value);
+static inline lean_obj_res lean_ffi_enum_to_PGauthData(int64_t value) {
+    if (value == 0) {
+        return lean_box(0);
+    }
+    if (value == 1) {
+        return lean_box(1);
+    }
+    lean_obj_res result = lean_alloc_ctor(2, 1, 0);
+    lean_ctor_set(result, 0, lean_int64_to_int(value));
+    return result;
+}
+
+static inline int64_t lean_ffi_enum_from_PGauthData(b_lean_obj_arg value) {
+    switch (lean_obj_tag(value)) {
+    case 0:
+        return 0;
+    case 1:
+        return 1;
+    case 2:
+        return (int64_t)lean_int64_of_int(lean_ctor_get(value, 0));
+    default:
+        lean_internal_panic("invalid constructor tag for PGauthData");
+    }
+}
 
 lean_obj_res lean_ffi_PQdefaultAuthDataHook(b_lean_obj_arg lean_0_type, b_lean_obj_arg lean_1_conn, b_lean_obj_arg lean_2_data, lean_obj_arg world) {
     (void)world;
-    lean_object * ffi_enum_arg_0 = lean_0_type;
-    lean_inc(ffi_enum_arg_0);
-    lean_obj_res ffi_enum_int_1 = ffi_from_PGauthData(ffi_enum_arg_0);
-    int c_result = PQdefaultAuthDataHook((PGauthData)lean_scalar_to_int64(ffi_enum_int_1), (struct pg_conn*)lean_unbox_usize(lean_1_conn), (void*)lean_unbox_usize(lean_2_data));
-    lean_dec(ffi_enum_int_1);
+    int c_result = PQdefaultAuthDataHook((PGauthData)lean_ffi_enum_from_PGauthData(lean_0_type), (struct pg_conn*)lean_unbox_usize(lean_1_conn), (void*)lean_unbox_usize(lean_2_data));
     return lean_io_result_mk_ok(lean_int64_to_int((int64_t)(c_result)));
 }
 
